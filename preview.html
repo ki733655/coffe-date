@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Date ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    position:relative;
+}
+
+.container{
+    z-index:10;
+    width:100%;
+    max-width:600px;
+}
+
+h1{
+    color:white;
+    font-size:clamp(2rem,5vw,3.5rem);
+    margin-bottom:15px;
+}
+
+.subtitle{
+    color:white;
+    font-size:clamp(1rem,3vw,1.3rem);
+    margin-bottom:40px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    border-radius:50px;
+    padding:15px 35px;
+    font-size:18px;
+    transition:.3s;
+    touch-action:none;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+#yesBtn:hover{
+    transform:scale(1.05);
+}
+
+#noBtn{
+    background:#ff4d4d;
+    color:white;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    animation:floatUp linear forwards;
+    pointer-events:none;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+.success{
+    color:white;
+    animation:pop .6s ease;
+}
+
+.success h1{
+    font-size:clamp(2.5rem,8vw,5rem);
+}
+
+.success p{
+    margin-top:20px;
+    font-size:clamp(1.2rem,4vw,2rem);
+}
+
+@keyframes pop{
+    from{
+        transform:scale(0);
+    }
+    to{
+        transform:scale(1);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>☕ Coffee Date? </h1>
+    <p class="subtitle">
+        Hey Cherry, will you go on a coffee date with me? 🥹
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes ❤️</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+let yesScale = 1;
+
+const messages = [
+    "No 🙈",
+    "Are you sure? 🥺",
+    "Really? 😭",
+    "Think Again 😭",
+    "Coffee is on me ☕",
+    "Please ❤️",
+    "One Chance 😭",
+    "You Can't 😂"
+];
+
+let current = 0;
+
+function moveButton(){
+
+    const buttonWidth = noBtn.offsetWidth;
+    const buttonHeight = noBtn.offsetHeight;
+
+    const x = Math.random() * (window.innerWidth - buttonWidth - 20);
+    const y = Math.random() * (window.innerHeight - buttonHeight - 20);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesScale += 0.15;
+    yesBtn.style.transform = `scale(${yesScale})`;
+
+    current++;
+
+    if(current < messages.length){
+        noBtn.textContent = messages[current];
+    }
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+
+noBtn.addEventListener("touchstart", (e)=>{
+    e.preventDefault();
+    moveButton();
+});
+
+yesBtn.addEventListener("click", ()=>{
+
+    document.body.innerHTML = `
+        <div class="success">
+            <h1>🎉 YAYYYY ❤️ 🎉</h1>
+            <p>You just made my day ☕🥹</p>
+            <p>Our coffee date is officially happening ❤️</p>
+            <p style="margin-top:30px;">
+                Saturday? ☕✨
+            </p>
+        </div>
+    `;
+
+    for(let i=0;i<120;i++){
+        setTimeout(createHeart,i*50);
+    }
+});
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    const emojis = ["❤️","💕","💖","💘","☕"];
+
+    heart.className = "heart";
+    heart.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize =
+        (20 + Math.random()*30) + "px";
+
+    heart.style.animationDuration =
+        (3 + Math.random()*3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
